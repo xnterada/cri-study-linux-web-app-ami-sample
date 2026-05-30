@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn instance to serve FastAPI
+After=network.target
+
+[Service]
+User=deploy
+Group=deploy
+WorkingDirectory=/var/www/cri-study-linux-web-app
+EnvironmentFile=-/etc/fastapi_app.env
+ExecStart=/var/www/cri-study-linux-web-app/.venv/bin/gunicorn -w 1 -k uvicorn.workers.UvicornWorker src.cri_study.main:app --bind 0.0.0.0:8000
+
+[Install]
+WantedBy=multi-user.target
